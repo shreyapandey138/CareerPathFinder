@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stream Selector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Choose Your Perfect Stream</h1>
+    <p class="subtitle">Answer these 8 questions honestly</p>
+
+    <form id="quizForm">
+
+        <!-- Question 1 -->
+        <div class="question">
+            <h3>1. Which subject do you enjoy most?</h3>
+            <label><input type="radio" name="q1" value="pcm"> Mathematics</label>
+            <label><input type="radio" name="q1" value="pcb"> Biology</label>
+            <label><input type="radio" name="q1" value="commerce"> Business Studies</label>
+            <label><input type="radio" name="q1" value="arts"> History / Literature</label>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <h3>2. What kind of problems do you like solving?</h3>
+            <label><input type="radio" name="q2" value="pcm"> Logical & Numerical</label>
+            <label><input type="radio" name="q2" value="pcb"> Health related</label>
+            <label><input type="radio" name="q2" value="commerce"> Financial</label>
+            <label><input type="radio" name="q2" value="arts"> Social</label>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <h3>3. What kind of career attracts you?</h3>
+            <label><input type="radio" name="q3" value="pcm"> Engineering / Tech</label>
+            <label><input type="radio" name="q3" value="pcb"> Medical Field</label>
+            <label><input type="radio" name="q3" value="commerce"> Business</label>
+            <label><input type="radio" name="q3" value="arts"> Creative / Public Service</label>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <h3>4. You prefer working with:</h3>
+            <label><input type="radio" name="q4" value="pcm"> Machines</label>
+            <label><input type="radio" name="q4" value="pcb"> Patients</label>
+            <label><input type="radio" name="q4" value="commerce"> Money</label>
+            <label><input type="radio" name="q4" value="arts"> People & Ideas</label>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+            <h3>5. Which topic excites you most?</h3>
+            <label><input type="radio" name="q5" value="pcm"> AI & Robotics</label>
+            <label><input type="radio" name="q5" value="pcb"> Genetics</label>
+            <label><input type="radio" name="q5" value="commerce"> Stock Market</label>
+            <label><input type="radio" name="q5" value="arts"> Psychology</label>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question">
+            <h3>6. Your strength is:</h3>
+            <label><input type="radio" name="q6" value="pcm"> Logical Thinking</label>
+            <label><input type="radio" name="q6" value="pcb"> Patience</label>
+            <label><input type="radio" name="q6" value="commerce"> Leadership</label>
+            <label><input type="radio" name="q6" value="arts"> Communication</label>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question">
+            <h3>7. You enjoy:</h3>
+            <label><input type="radio" name="q7" value="pcm"> Coding</label>
+            <label><input type="radio" name="q7" value="pcb"> Lab Experiments</label>
+            <label><input type="radio" name="q7" value="commerce"> Business Planning</label>
+            <label><input type="radio" name="q7" value="arts"> Writing & Debating</label>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question">
+            <h3>8. Your main goal is:</h3>
+            <label><input type="radio" name="q8" value="pcm"> Innovation</label>
+            <label><input type="radio" name="q8" value="pcb"> Helping People</label>
+            <label><input type="radio" name="q8" value="commerce"> Financial Success</label>
+            <label><input type="radio" name="q8" value="arts"> Social Impact</label>
+        </div>
+
+        <button type="button" onclick="calculateStream()">Get Result</button>
+
+    </form>
+</div>
+
+<script>
+function calculateStream() {
+
+    let counts = {pcm:0, pcb:0, commerce:0, arts:0};
+
+    for(let i=1; i<=8; i++){
+        let selected = document.querySelector('input[name="q'+i+'"]:checked');
+        if(!selected){
+            alert("Please answer all questions.");
+            return;
+        }
+        counts[selected.value]++;
+    }
+
+    let result = Object.keys(counts).reduce((a,b)=>counts[a]>counts[b]?a:b);
+
+    localStorage.setItem("stream", result);
+    window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

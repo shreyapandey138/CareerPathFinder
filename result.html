@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Your Recommended Stream</h1>
+    <h2 id="streamTitle"></h2>
+    <div id="careerList"></div>
+</div>
+
+<script>
+let stream = localStorage.getItem("stream");
+
+document.getElementById("streamTitle").innerText = stream.toUpperCase();
+
+const careers = {
+pcm: [
+["Software Engineer","B.Tech CS/IT","₹6L - ₹25L per year"],
+["Data Scientist","B.Tech + Certification","₹8L - ₹30L"],
+["Mechanical Engineer","B.Tech Mechanical","₹5L - ₹18L"],
+["Civil Engineer","B.Tech Civil","₹4L - ₹15L"],
+["Electrical Engineer","B.Tech Electrical","₹5L - ₹20L"],
+["AI Engineer","B.Tech AI","₹10L - ₹35L"],
+["Pilot","Commercial Pilot License","₹20L - ₹60L"],
+["Architect","B.Arch","₹6L - ₹20L"],
+["Cybersecurity Analyst","B.Tech + Cert","₹8L - ₹25L"],
+["Game Developer","B.Tech / Design","₹6L - ₹20L"],
+["Aerospace Engineer","B.Tech Aerospace","₹9L - ₹30L"],
+["Statistician","BSc + MSc","₹6L - ₹18L"],
+["Research Scientist","BSc + MSc/PhD","₹8L - ₹25L"],
+["Robotics Engineer","B.Tech Robotics","₹10L - ₹30L"],
+["Defense Officer","NDA Entry","₹7L - ₹20L"]
+],
+
+pcb: [
+["Doctor","MBBS","₹10L - ₹50L"],
+["Dentist","BDS","₹8L - ₹25L"],
+["Pharmacist","B.Pharm","₹5L - ₹15L"],
+["Physiotherapist","BPT","₹4L - ₹12L"],
+["Biotechnologist","BSc Biotechnology","₹6L - ₹18L"],
+["Veterinarian","BVSc","₹6L - ₹20L"],
+["Nurse","BSc Nursing","₹3L - ₹10L"],
+["Geneticist","BSc + MSc","₹8L - ₹25L"],
+["Psychiatrist","MBBS + MD","₹15L - ₹50L"],
+["Nutritionist","BSc Nutrition","₹4L - ₹12L"],
+["Forensic Scientist","BSc Forensic","₹5L - ₹15L"],
+["Lab Technician","Diploma/BSc","₹2L - ₹8L"],
+["Epidemiologist","BSc + MPH","₹8L - ₹20L"],
+["Clinical Researcher","BSc Life Sci","₹6L - ₹18L"],
+["Medical Officer","MBBS","₹8L - ₹25L"]
+],
+
+commerce: [
+["Chartered Accountant","CA","₹8L - ₹30L"],
+["Investment Banker","B.Com + MBA","₹10L - ₹40L"],
+["Financial Analyst","B.Com Finance","₹6L - ₹20L"],
+["Business Analyst","BBA/MBA","₹8L - ₹25L"],
+["Entrepreneur","Optional Degree","Unlimited"],
+["Marketing Manager","BBA + MBA","₹8L - ₹30L"],
+["HR Manager","BBA HR","₹6L - ₹18L"],
+["Stock Broker","Certification","₹5L - ₹25L"],
+["Economist","B.Com + MSc","₹7L - ₹22L"],
+["Accountant","B.Com","₹4L - ₹12L"],
+["Auditor","CA/CPA","₹8L - ₹25L"],
+["Bank Manager","B.Com + MBA","₹7L - ₹20L"],
+["Supply Chain Manager","BBA + MBA","₹8L - ₹25L"],
+["Actuary","Actuarial Exams","₹10L - ₹35L"],
+["Retail Manager","BBA","₹5L - ₹15L"]
+],
+
+arts: [
+["Lawyer","BA LLB","₹6L - ₹25L"],
+["Journalist","BA Journalism","₹4L - ₹15L"],
+["Psychologist","BA + MA","₹6L - ₹18L"],
+["Civil Servant","BA + UPSC","₹8L - ₹20L"],
+["Graphic Designer","BA + Design Course","₹4L - ₹15L"],
+["Content Writer","BA English","₹3L - ₹10L"],
+["Professor","BA + MA + PhD","₹8L - ₹20L"],
+["Public Relations Officer","BA Mass Comm","₹6L - ₹18L"],
+["Social Worker","BA Sociology","₹3L - ₹10L"],
+["Historian","BA + MA","₹4L - ₹12L"],
+["Translator","BA Languages","₹3L - ₹12L"],
+["Fashion Designer","BA Fashion","₹5L - ₹20L"],
+["Interior Designer","BA Interior","₹5L - ₹18L"],
+["Political Analyst","BA Political Science","₹6L - ₹18L"],
+["Event Manager","BA + Certification","₹5L - ₹18L"]
+]
+};
+
+let list = document.getElementById("careerList");
+
+careers[stream].forEach(career=>{
+    list.innerHTML += `
+    <div class="card">
+        <h3>${career[0]}</h3>
+        <p><strong>Minimum Qualification:</strong> ${career[1]}</p>
+        <p><strong>Salary Range:</strong> ${career[2]}</p>
+    </div>
+    `;
+});
+</script>
+
+</body>
+</html>
